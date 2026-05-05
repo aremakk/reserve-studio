@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: musicstudio-backend
+    ports:
+      - "8090:8090"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: musicstudio-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5174:80"
